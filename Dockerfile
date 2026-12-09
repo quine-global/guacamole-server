@@ -55,7 +55,9 @@ ARG WITH_FREERDP="${FREERDP_VERSION}(\.\d+)+"
 ARG WITH_LIBSSH2='libssh2-\d+(\.\d+)+'
 ARG WITH_LIBTELNET='\d+(\.\d+)+'
 ARG WITH_LIBVNCCLIENT='LibVNCServer-\d+(\.\d+)+'
-ARG WITH_LIBWEBSOCKETS='v\d+(\.\d+)+'
+# quine: the 4.3 series. v5 configures for GnuTLS, which this image
+# doesn't build with (OpenSSL), so its CMake step fails.
+ARG WITH_LIBWEBSOCKETS='v4\.3\.\d+'
 
 #
 # Default build options for each core protocol support library, as well as
